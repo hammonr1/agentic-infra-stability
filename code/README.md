@@ -1,55 +1,63 @@
-# Code for Week 6
+# Week 7 — calibration experiments
 
-NumPy and SciPy only. All five files in one folder — `week6_sharpening.py`
-imports `week4_design.py`, which carries the model from Weeks 2–3.
+Six experiments. Only E7.2 and E7.3 use the GPU.
 
 ```bash
-python3 week6_sharpening.py --verify      # Part E: the two identities. RUN THIS FIRST.
-python3 week6_sharpening.py               # one system, Parts A–D
-python3 week6_sharpening.py --systems 40 --output out/w6.json
-python3 week6_sharpening.py --exercise    # Q1–Q7, each with its command
+./run_a6000.sh --quick                 # ~2 min, CPU, validates the harness
+./run_a6000.sh                         # full run
+CYCLES=50000 ./run_a6000.sh            # tighter Monte Carlo on E7.2
+ONLY="E7.2 E7.3" ./run_a6000.sh        # GPU experiments only
+python3 week7_calibration.py --all --cpu   # force CPU
 ```
 
-Useful flags: `--f` (attack group size, default 2), `--a-bar` (amplitude,
-default 1.0), `--n-p`, `--n-a`, `--seed`.
+Requires NumPy. PyTorch is optional — without it, E7.2/E7.3 fall back to NumPy
+loops at reduced sizes and everything still runs.
 
-## What is new this week
+## What each experiment establishes
 
-| | Weeks 4–5 | Week 6 |
+| ID | Question | GPU |
 |---|---|---|
-| threat | none — nominal matrix only | declared set: ≤ f sources amplify their own message gains by ≤ ā |
-| certificate | row ratio ≤ ᾱ | row ratio + ā·top-f(loads) ≤ ᾱ |
-| two variants | — | **global** `R_f` (one number for all rows) vs **rowwise** `R_f^(i)` |
-| convexity | LP directly | top-f epigraph, so still an LP |
+| **E7.1** | What is the *exact* finite-sample level? (Not the rounded target.) | no |
+| **E7.2** | Joint-marginal coverage over (D_cal, W_new) — statement **(b)** | yes |
+| **E7.3** | Per-fit conditional coverage — statement **(c)**, and its *spread* | yes |
+| **E7.4** | Does vertex domination imply interior domination? (No.) | no |
+| **E7.5** | Are Λ_y and Λ_θ substitutes? (No — dropping either fails.) | no |
+| **E7.6** | Conditional vs unconditional interior audit | no |
 
-## Expected output
+## Expected output (full size)
 
-`--verify`: epigraph identity max error ~7e-15; ordering violations 0 of 25;
-conservatism on random z median ~2.07×.
+```
+E7.1  q = 3988, exact per-cell 0.99700, simultaneous bound 0.90400
+      (the rounded 0.90 target understates by 0.004)
+E7.2  coverage 0.9269, Wilson [0.9216, 0.9318], above the 0.9040 bound
+E7.3  mean 0.9277, sd 0.0061, 5-95 range [0.9175, 0.9367], 0.000 below bound
+E7.4  vertices dominated, yet 99.9% of interior points violated; lifted: none
+E7.5  full 0/96000 | no_theta 37792/96000 (0.3937) | no_y 22081/96000 (0.2300)
+E7.6  vertex-event failure 0.0483; unconditional plain 0.0201, inflated 2.5e-4;
+      conditional: zero violations, worst gap -0.01298; inflation absorbs 80x
+```
 
-Single system (seed 20260829, f=2, ā=1.0): global `R_f` = 0.4959 vs rowwise max
-0.3703, median 0.2575 — conservatism 1.93×. The **Week-4 design fails**: nominal
-0.9400 but true worst 1.3103. Rowwise bound 1.3103 (exactly tight here), global
-1.4359. Designing against each: rowwise keeps 8 links and γ̄ = 0.1831; global
-keeps 2 links and γ̄ = 0.1563.
+## Two traps the code walks into on purpose
 
-40 systems: conservatism mean 1.96×, median 1.88×, range [1.47, 2.84]. Both
-certify 40/40 at ā = 1.0, but global costs a median +22.5% in objective.
+**E7.5 — the quasiconvex test field.** The first version used |tanh(3 y·w)| for
+the design direction. That is maximised at the cell *vertices*, so the envelope
+already captured it and dropping Λ_y cost nothing — the audit wrongly suggested
+the design constant was optional. The released version uses a tent peaking in
+the cell interior. Question Q11 asks you to reproduce the failure.
 
-## The bug worth knowing about
-
-`solve_with_threat` uses the top-f **epigraph**, not a guessed worst-set. The
-first version of this file guessed the f worst sources from the current z,
-charged only those, and iterated — and the LP routed around it, returning
-designs with attacked rate 1.3103 against a target of 0.94 while reporting
-success. Exercise Q7 asks you to reproduce that failure on purpose. A constraint
-built on a guessed arg-max is a hint, not a constraint.
+**E7.6 — the unconditioned audit.** Our first run reported the lifting
+*violated*. It was not. An interior test can fail because the lifting is wrong,
+or because calibration failed at its declared rate; the proposition is stated
+**on** the calibration event, so an audit that does not condition measures both.
+Conditioned properly: zero violations in every cell and stratum.
 
 ## Do not
 
-- Do not raise `ALPHA_BAR` to make an attacked design feasible. Neither
-  certificate ever goes infeasible — switching all links off is always
-  available — so an infeasibility you see is a bug, not a reason to relax ᾱ.
-- Do not conclude the rowwise bound is always tight because it is tight on the
-  default seed. Equation (3) is exact per row; the brute force maximises over
-  rows *and* subsets. Check, don't assume.
+- Do not report a single held-out coverage as evidence for the guarantee. That
+  estimates one draw of statement (c), not (b), and bounds neither. E7.3 shows
+  the spread you would be hiding.
+- Do not replace the order-statistic rank with a quantile shortcut. The ceiling
+  in q = ⌈(N+1)(1−δ/L)⌉ is what makes per-cell coverage exactly q/(N+1).
+- Do not conclude from E7.2 exceeding its bound that the bound is loose and can
+  be weakened. The gap is positive dependence across cells; it is a property of
+  this generative model, not a theorem.

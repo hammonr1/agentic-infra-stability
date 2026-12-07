@@ -1,0 +1,88 @@
+{
+  "E7.1": {
+    "n_cal": 3999,
+    "L": 32,
+    "delta": 0.1,
+    "per_cell_level": 0.003125,
+    "order_index": 3988,
+    "abstain": false,
+    "exact_per_cell_coverage": 0.997,
+    "exact_simultaneous_bound": 0.9039999999999999,
+    "rounded_target": 0.9,
+    "understatement": 0.0039999999999998925
+  },
+  "E7.2": {
+    "cycles": 10000,
+    "n_cal": 3999,
+    "L": 32,
+    "order_index": 3988,
+    "joint_marginal_coverage": 0.9269,
+    "wilson_ci": [
+      0.9216326196667529,
+      0.9318395225191932
+    ],
+    "exact_bound": 0.9039999999999999,
+    "above_bound": true,
+    "seconds": 33.163628097,
+    "device": "cpu"
+  },
+  "E7.3": {
+    "fits": 400,
+    "holdout": 4000,
+    "n_cal": 3999,
+    "mean_conditional": 0.9277150000000001,
+    "sd_conditional": 0.006116431913163996,
+    "q05": 0.9174875,
+    "q50": 0.92825,
+    "q95": 0.93675,
+    "frac_fits_below_bound": 0.0,
+    "exact_bound": 0.9039999999999999,
+    "seconds": 2.396645095000011,
+    "device": "cpu"
+  },
+  "E7.4": {
+    "grid": 2001,
+    "vertices_dominated": true,
+    "lambda_y": 0.0,
+    "lambda_theta": 4.0,
+    "diam_theta": 1.0,
+    "worst_plain_violation": 1.0,
+    "theta_at_worst": 0.5,
+    "plain_violation_rate": 0.999000499750125,
+    "worst_lifted_violation": -3.0,
+    "lifted_violation_rate": 0.0,
+    "verdict": "vertex domination does NOT imply interior domination; the theta-inflation repairs it"
+  },
+  "E7.5": {
+    "full": {
+      "viol": 0,
+      "worst": -0.08224380953188642,
+      "tot": 96000,
+      "rate": 0.0
+    },
+    "no_theta": {
+      "viol": 37792,
+      "worst": 0.17144469907999338,
+      "tot": 96000,
+      "rate": 0.39366666666666666
+    },
+    "no_y": {
+      "viol": 22081,
+      "worst": 0.31853209930391124,
+      "tot": 96000,
+      "rate": 0.23001041666666666
+    },
+    "verdict": "both constants are required: dropping either produces violations, the full inflation produces none"
+  },
+  "E7.6": {
+    "cells": 8,
+    "mean_vertex_fail_rate": 0.048281250000000005,
+    "uncond_plain_rate": 0.02009375,
+    "uncond_inflated_rate": 0.00025,
+    "cond_plain_rate": 0.0,
+    "cond_inflated_rate": 0.0,
+    "worst_cond_inflated_gap": -0.012979089293600088,
+    "inflation_absorbs_factor": 80.375,
+    "verdict": "lifting holds conditionally; unconditional violations are calibration failing at its declared rate"
+  }
+}

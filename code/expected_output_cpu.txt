@@ -1,0 +1,117 @@
+
+==============================================================================
+WEEK 8 --- extreme cases     backend: cpu (NumPy; torch unusable: No module named 'torch')
+cities (batched): 2000     cities (LP): 24     size: 24 sectors, 12 agents
+==============================================================================
+
+T2  WEEK 1 CITY: code vs pencil
+  quantity                                                    pencil      code
+  worked example: rho(K), c=e=0.5                             1.1000    1.1000
+  worked example: other eigenvalue                            0.1000    0.1000
+  exercise 1: rho(K), c=e=0.3                                 0.9000    0.9000
+  exercise 1: d_1 sector                                      0.0600    0.0600
+  exercise 1: d_1 agent                                       0.0300    0.0300
+  exercise 1: d_2 sector                                      0.0450    0.0450
+  exercise 1: d_2 agent                                       0.0360    0.0360
+  exercise 1: d_3 sector                                      0.0378    0.0378
+  exercise 1: d_3 agent                                       0.0351    0.0351
+  exercise 2a: largest safe c (=8/25)                         0.3200    0.3200
+  exercise 2b: rho at c=0.32                                  1.0000    1.0000
+  exercise 2b: rho at c=0.33                                  1.0062    1.0062
+  exercise 2c: largest safe c, p=0.4 (=12/25)                 0.4800    0.4800
+  largest c with rho <= 0.94 (pencil: (ab-p)(ab-a)/e)         0.2312    0.2312
+  one-shot certificate (pencil: (ab-a)/(1+e/(ab-p)))          0.1376    0.1376
+  after sharpening the witness (41 rounds)                    0.2312    0.2312
+  largest |pencil - code| over the Week 1 answers: 3.3e-15
+  sharpening path (c): 0.1376 -> 0.1784 -> 0.2031 -> 0.2167 -> 0.2238 -> 0.2275 ...
+
+T1  LOOSENING THE TARGET  (m = 0.5, links at 0.20; scalar authority)
+  alpha_bar  refused  approved  best cert  true limit  approved/true
+      0.500    1.000
+      0.600    0.995    0.0004     0.0008      0.3154          0.001
+      0.700    0.136    0.0044     0.0122      0.2402          0.018
+      0.780    0.000    0.0167     0.0484      0.2355          0.070
+      0.840    0.000    0.0291     0.0873      0.2355          0.122
+      0.880    0.000    0.0384     0.1179      0.2355          0.162
+      0.910    0.000    0.0459     0.1437      0.2355          0.195
+      0.940    0.000    0.0539     0.1721      0.2355          0.228
+      0.960    0.000    0.0595     0.1924      0.2355          0.252
+      0.980    0.000    0.0651     0.2132      0.2355          0.276
+      0.990    0.000    0.0680     0.2242      0.2355          0.289
+      0.999    0.000    0.0706     0.2343      0.2355          0.300
+  approved authority never falls as alpha_bar rises : 0 violations / 22000 pairs
+  best certificate never falls                      : 0 / 22000
+  approved <= best certificate <= true limit        : 0 + 0 violations / 24000
+  plug-back (rho < alpha_bar at the approved value) : 0 failures / 24000
+  refusal (alpha_bar from 0.3 to 0.4, 42000 city-target pairs): said no 21814 times; no-when-a-safe-setup-exists 0; yes-when-none-exists 0
+  (rho of the fallback across cities: min 0.314, median 0.354, max 0.360)
+  joint LP [anchor]: total authority falls as alpha_bar rises in 0 / 264 pairs (largest drop 0.000); objective worsens in 0
+  joint LP [   alt]: total authority falls as alpha_bar rises in 0 / 264 pairs (largest drop 0.000); objective worsens in 4
+  joint LP [  warm]: total authority falls as alpha_bar rises in 1 / 264 pairs (largest drop 0.407); objective worsens in 0
+  joint LP total authority (of 12) by alpha_bar, median [anchor | alt]:
+    0.50: 0.00|0.00  0.60: 0.08|0.10  0.70: 0.44|0.47  0.78: 0.85|0.93  0.84: 1.20|1.49  0.88: 1.44|1.71  0.91: 1.60|1.87  0.94: 1.77|2.01  0.96: 1.95|2.13  0.98: 2.08|2.27  0.99: 2.14|2.32  1.00: 2.19|2.37
+
+T3  AGENTS DISCONNECTED FROM THE CITY  (no mitigation, authority 1 unless stated)
+  --- links at 0.20: agent network alone is stable in 1.000 of cities (median rho(A) 0.668) ---
+  case                       rho(K)<1     city cascade after a shock in   code approves
+                                              the city         an agent        (median)
+  connected (control)           0.000            0.999            1.000           0.038
+  no authority (gamma=0)        1.000            0.000            0.000             n/a
+  no effect on city (C=0)       1.000            0.000            0.000       unlimited
+  no sight of city (D=0)        1.000            0.000            0.000           0.166
+  rho(K) = max(rho(P), rho(A)) in all three cut cases: largest error 5.0e-11
+  no-sight + agent-origin error: city cascades in 0 cities; of those, agent network unstable alone in 0; stable-alone cities that cascade: 0
+  no-sight: true limit is the cap in 1.000 of admitted cities, yet the one-shot code approves a median of only 0.166 (below 1 in 1.000)
+  --- all links fully on: agent network alone is stable in 0.000 of cities (median rho(A) 2.088) ---
+  case                       rho(K)<1     city cascade after a shock in   code approves
+                                              the city         an agent        (median)
+  connected (control)           0.000            0.999            1.000         refused
+  no authority (gamma=0)        0.000            0.000            0.000             n/a
+  no effect on city (C=0)       0.000            0.000            0.000         refused
+  no sight of city (D=0)        0.000            0.000            1.000         refused
+  rho(K) = max(rho(P), rho(A)) in all three cut cases: largest error 1.2e-14
+  no-sight + agent-origin error: city cascades in 2000 cities; of those, agent network unstable alone in 2000; stable-alone cities that cascade: 0
+
+T4  MORE BACKUP, LESS CHATTER  (random designs; scalar authority at alpha_bar = 0.94)
+  reading of safe authority                 more backup  less chatter    both   violations / 2000
+  true limit (rho < 1)                                0             0       0
+  best certificate (rho < alpha_bar)                  0             0       0
+  code, witness re-anchored (one-shot)                0             0       0
+  code, witness fixed at the fallback                 0             0       0
+  witness re-anchored       : refuses 0.000 of base designs, 0.000 after both changes; approved/true median 0.231; plug-back failures 0 / 8000
+  witness fixed at fallback : refuses 1.000 of base designs, 0.992 after both changes; approved/true median 0.222; plug-back failures 0 / 8000
+
+  joint LP with caps (m <= mu: backup available; z >= zeta: chatter insisted on)
+  witness                      refused  value worsens  total auth. falls  largest fall  an agent loses
+  fixed at fallback              0.738              0                  6         0.012             126
+  re-anchored, one LP            0.010           1525                897         1.055            2724
+  re-anchored + alternation      0.010            385                964         1.465            2747
+  + inherited witness            0.010              0               1461         2.032            1962
+  max authority: alternation     0.010              1                  1         0.008            2058
+  max authority: + inherited     0.010              0                  0         0.000            1914
+  (each row: 3120 ordered comparisons, tighter -> looser conditions)
+  median total authority of 12, re-anchored + alternation  (columns zeta = 0.3, 0.2, 0.1, 0.0)
+    mu=0.00    0.28    0.89    1.62    2.75
+    mu=0.25    0.26    0.81    1.49    2.66
+    mu=0.50    0.22    0.71    1.37    2.56
+    mu=0.75    0.17    0.57    1.20    2.27
+    mu=1.00    0.13    0.52    1.07    2.01
+  median total authority of 12, max authority + inherited witness  (columns zeta = 0.3, 0.2, 0.1, 0.0)
+    mu=0.00    0.55    1.93    3.43    4.42
+    mu=0.25    0.72    2.42    4.07    5.26
+    mu=0.50    0.88    2.96    4.62    6.52
+    mu=0.75    1.04    3.47    5.28    7.44
+    mu=1.00    1.19    3.95    5.96    8.20
+  at Week 4's own setting (mu = 1, zeta = 0), median over LP cities:
+    fallback anchor + alternation    objective   -14.133   total authority 2.01
+    + inherited witness              objective   -15.644   total authority 0.26
+    inherited witness finds a better objective in 23 of 24 cities
+  T3 follow-up, joint LP: no-sight city -> total authority median 5.25 (one LP), 5.07 (alternation) of 12; no-effect city -> 12.00 of 12
+  plug-back, every LP design approved in T1 and T4: 0 failures / 3932 (largest rho - alpha_bar: +2.0e-07)
+
+EDGE CASES IN THE WEEK 4 HELPER week3_gamma_star
+  C0_zero                           ValueError: zero-size array to reduction operation minimum which has no identity
+  m0_value                          -0.9760305372191683
+  m0_worst_row_ratio_at_gamma0      1.1572416308418072
+
+written to results/week8_extreme.json

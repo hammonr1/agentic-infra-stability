@@ -1,0 +1,344 @@
+{
+  "T2": {
+    "max_abs_diff": 3.2751579226442118e-15,
+    "rows": [
+      [
+        "worked example: rho(K), c=e=0.5",
+        1.1,
+        1.1
+      ],
+      [
+        "worked example: other eigenvalue",
+        0.1,
+        0.10000000000000009
+      ],
+      [
+        "exercise 1: rho(K), c=e=0.3",
+        0.9,
+        0.8999999999999999
+      ],
+      [
+        "exercise 1: d_1 sector",
+        0.06,
+        0.06
+      ],
+      [
+        "exercise 1: d_1 agent",
+        0.03,
+        0.03
+      ],
+      [
+        "exercise 1: d_2 sector",
+        0.045,
+        0.045
+      ],
+      [
+        "exercise 1: d_2 agent",
+        0.036,
+        0.036
+      ],
+      [
+        "exercise 1: d_3 sector",
+        0.0378,
+        0.0378
+      ],
+      [
+        "exercise 1: d_3 agent",
+        0.0351,
+        0.0351
+      ],
+      [
+        "exercise 2a: largest safe c (=8/25)",
+        0.32,
+        0.31999999999999673
+      ],
+      [
+        "exercise 2b: rho at c=0.32",
+        1.0,
+        1.0
+      ],
+      [
+        "exercise 2b: rho at c=0.33",
+        1.006201920231798,
+        1.006201920231798
+      ],
+      [
+        "exercise 2c: largest safe c, p=0.4 (=12/25)",
+        0.48,
+        0.4799999999999969
+      ],
+      [
+        "largest c with rho <= 0.94 (pencil: (ab-p)(ab-a)/e)",
+        0.23119999999999996,
+        0.23119999999999763
+      ],
+      [
+        "one-shot certificate (pencil: (ab-a)/(1+e/(ab-p)))",
+        0.1376190476190476,
+        0.13761904761904759
+      ],
+      [
+        "after sharpening the witness (41 rounds)",
+        0.23119999999999996,
+        0.2311999999999454
+      ]
+    ]
+  },
+  "T1": {
+    "mono_viol": 0,
+    "best_mono_viol": 0,
+    "le_best_viol": 0,
+    "le_true_viol": 0,
+    "pairs": 22000,
+    "plug_fail": 0,
+    "false_refusals": 0,
+    "missed_refusals": 0,
+    "refusals": 21814,
+    "lp_anchor_authority_drops": 0,
+    "lp_anchor_objective_worse": 0,
+    "lp_anchor_largest_drop": 0.0,
+    "lp_anchor_pairs": 264,
+    "lp_alt_authority_drops": 0,
+    "lp_alt_objective_worse": 4,
+    "lp_alt_largest_drop": 0.0,
+    "lp_alt_pairs": 264,
+    "lp_warm_authority_drops": 1,
+    "lp_warm_objective_worse": 0,
+    "lp_warm_largest_drop": 0.40735806511356726,
+    "lp_warm_pairs": 264
+  },
+  "T3": {
+    "quiet_connected": {
+      "stable": 0.0,
+      "cascade_city_shock": 0.999,
+      "cascade_agent_shock": 1.0,
+      "approves": "0.038"
+    },
+    "quiet_no_authority": {
+      "stable": 1.0,
+      "cascade_city_shock": 0.0,
+      "cascade_agent_shock": 0.0,
+      "approves": "n/a"
+    },
+    "quiet_no_effect": {
+      "stable": 1.0,
+      "cascade_city_shock": 0.0,
+      "cascade_agent_shock": 0.0,
+      "approves": "unlimited"
+    },
+    "quiet_no_sight": {
+      "stable": 1.0,
+      "cascade_city_shock": 0.0,
+      "cascade_agent_shock": 0.0,
+      "approves": "0.166"
+    },
+    "quiet_identity_err": 1.9566903652901146e-11,
+    "quiet_agent_stable_frac": 1.0,
+    "quiet_nosight_cascades": 0,
+    "quiet_nosight_cascades_with_stable_agents": 0,
+    "loud_connected": {
+      "stable": 0.0,
+      "cascade_city_shock": 0.999,
+      "cascade_agent_shock": 1.0,
+      "approves": "refused"
+    },
+    "loud_no_authority": {
+      "stable": 0.0,
+      "cascade_city_shock": 0.0,
+      "cascade_agent_shock": 0.0,
+      "approves": "n/a"
+    },
+    "loud_no_effect": {
+      "stable": 0.0,
+      "cascade_city_shock": 0.0,
+      "cascade_agent_shock": 0.0,
+      "approves": "refused"
+    },
+    "loud_no_sight": {
+      "stable": 0.0,
+      "cascade_city_shock": 0.0,
+      "cascade_agent_shock": 1.0,
+      "approves": "refused"
+    },
+    "loud_identity_err": 1.1546319456101628e-14,
+    "loud_agent_stable_frac": 0.0,
+    "loud_nosight_cascades": 2000,
+    "loud_nosight_cascades_with_stable_agents": 0,
+    "lp_nosight_median": [
+      5.246632631837391,
+      5.0693130509357225
+    ],
+    "lp_noeffect_median": 12.0
+  },
+  "T4": {
+    "true_viol": [
+      0,
+      0,
+      0
+    ],
+    "best_viol": [
+      0,
+      0,
+      0
+    ],
+    "cert_viol": [
+      0,
+      0,
+      0
+    ],
+    "fixed_viol": [
+      0,
+      0,
+      0
+    ],
+    "cert_refuse_base": 0.0,
+    "cert_refuse_both": 0.0,
+    "cert_ratio": 0.231042907955794,
+    "cert_plug_fail": 0,
+    "fixed_refuse_base": 1.0,
+    "fixed_refuse_both": 0.992,
+    "fixed_ratio": 0.2223700977593323,
+    "fixed_plug_fail": 0,
+    "lp_fixed": {
+      "total_falls": 6,
+      "value_worsens": 0,
+      "agent_loses": 126,
+      "largest_drop": 0.012404655683174282,
+      "comparisons": 3120,
+      "refused": 0.7375
+    },
+    "lp_anchor": {
+      "total_falls": 897,
+      "value_worsens": 1525,
+      "agent_loses": 2724,
+      "largest_drop": 1.0550626383411905,
+      "comparisons": 3120,
+      "refused": 0.010416666666666666
+    },
+    "lp_alt": {
+      "total_falls": 964,
+      "value_worsens": 385,
+      "agent_loses": 2747,
+      "largest_drop": 1.4652577132506632,
+      "comparisons": 3120,
+      "refused": 0.010416666666666666
+    },
+    "lp_warm": {
+      "total_falls": 1461,
+      "value_worsens": 0,
+      "agent_loses": 1962,
+      "largest_drop": 2.032360563698171,
+      "comparisons": 3120,
+      "refused": 0.010416666666666666
+    },
+    "lp_alt_auth": {
+      "total_falls": 1,
+      "value_worsens": 1,
+      "agent_loses": 2058,
+      "largest_drop": 0.007539771725910027,
+      "comparisons": 3120,
+      "refused": 0.010416666666666666
+    },
+    "lp_warm_auth": {
+      "total_falls": 0,
+      "value_worsens": 0,
+      "agent_loses": 1914,
+      "largest_drop": 0.0,
+      "comparisons": 3120,
+      "refused": 0.010416666666666666
+    },
+    "lp_alt_median_table": [
+      [
+        0.27722313440094926,
+        0.8941779178708733,
+        1.6246995248592686,
+        2.7510087756884314
+      ],
+      [
+        0.25752082705562285,
+        0.8093447141436635,
+        1.4888003097446716,
+        2.664625022581035
+      ],
+      [
+        0.21655598971473178,
+        0.7103856137688362,
+        1.3656406172375006,
+        2.5620018285156183
+      ],
+      [
+        0.1729336101372482,
+        0.5695825593433516,
+        1.2004657195198756,
+        2.2692594529943495
+      ],
+      [
+        0.13222346243854516,
+        0.5175532139289998,
+        1.072875105937722,
+        2.0096102450914017
+      ]
+    ],
+    "lp_warm_auth_median_table": [
+      [
+        0.5508029815349081,
+        1.9289054832533172,
+        3.4290838095411775,
+        4.418539044481668
+      ],
+      [
+        0.7248676693225009,
+        2.4196797698945813,
+        4.068733071616396,
+        5.255474165362137
+      ],
+      [
+        0.8838289423154968,
+        2.9592553903803984,
+        4.618911501818303,
+        6.515609295238938
+      ],
+      [
+        1.0395871104375352,
+        3.4739868952387667,
+        5.2794676316196405,
+        7.443369759884677
+      ],
+      [
+        1.1923358747593527,
+        3.9503950831470593,
+        5.960673424072388,
+        8.202310278042273
+      ]
+    ],
+    "lp_alt_week4_cell": [
+      -14.133462717959244,
+      2.0096102450914017
+    ],
+    "lp_warm_week4_cell": [
+      -15.644227371169496,
+      0.2610155384537205
+    ],
+    "lp_warm_better_cities": [
+      23,
+      24
+    ],
+    "lp_plug": {
+      "n": 3932,
+      "bad": 0,
+      "worst": 2.038084377931071e-07
+    }
+  },
+  "helper_edge_cases": {
+    "C0_zero": "ValueError: zero-size array to reduction operation minimum which has no identity",
+    "m0_value": -0.9760305372191713,
+    "m0_worst_row_ratio_at_gamma0": 1.1572416308418076
+  },
+  "meta": {
+    "backend": "cpu (NumPy; torch unusable: No module named 'torch')",
+    "n_p": 24,
+    "n_a": 12,
+    "seconds_batched": 47.4114773273468,
+    "seconds_lp": 90.63134574890137
+  }
+}
